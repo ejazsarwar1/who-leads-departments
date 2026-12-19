@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Who leads government departments</title>
-<meta name="description" content="Who leads government departments: an interactive map and database of 332 permanent secretaries and equivalent heads of department in 15 countries and 15 states and provinces, coded as generalists or specialists.">
+<meta name="description" content="Who leads government departments: an interactive map and database of 332 permanent secretaries and equivalent heads of department in 15 countries and 15 states and provinces, classed as specialists, sector experts, mixed careers or generalists.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#121212,#ececec);--muted:light-dark(#595959,#a3a3a3);--line:light-dark(#d5d5d5,#33373b);--tint:light-dark(#f2f2f2,#1c1f22);--land:light-dark(#e6e6e6,#2a2e32);--gen:light-dark(#1A4D8F,#4a86d4);--spec:#5BB8D9;--specT:light-dark(#1F7FA3,#6cc6e6);--rel:light-dark(#bdbdbd,#6b6b6b);--red:#DB2A1F;--c1:light-dark(#5BB8D9,#5BB8D9);--c2:light-dark(#B5DFEE,#2f6577);--c3:light-dark(#B9C9E2,#3a4f6e);--c4:light-dark(#6189C2,#5b82bb);--c5:light-dark(#1A4D8F,#8fb3e8)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111315);--ink:light-dark(#121212,#ececec);--muted:light-dark(#595959,#a3a3a3);--line:light-dark(#d5d5d5,#33373b);--tint:light-dark(#f2f2f2,#1c1f22);--land:light-dark(#e6e6e6,#2a2e32);--gen:light-dark(#1A4D8F,#4a86d4);--spec:#5BB8D9;--specT:light-dark(#1F7FA3,#6cc6e6);--rel:light-dark(#bdbdbd,#6b6b6b);--red:#DB2A1F;--mix:light-dark(#8AA5CC,#6d8cbb);--c1:light-dark(#5BB8D9,#5BB8D9);--c2:light-dark(#B5DFEE,#2f6577);--c3:light-dark(#B9C9E2,#3a4f6e);--c4:light-dark(#6189C2,#5b82bb);--c5:light-dark(#1A4D8F,#8fb3e8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
@@ -141,10 +141,10 @@ table.dept{width:100%;border-collapse:collapse;font-size:15px}
 .dept .d b{display:block}.dept .d small{color:var(--muted);font-size:13px}
 .hb{background:none;border:0;padding:0;font-weight:600;text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;white-space:nowrap}
-.b-Generalist{background:var(--gen);color:#fff}.b-Specialist{background:var(--spec);color:#0b2530}.b-Related{background:var(--rel);color:#111}.b-Not{border:1px solid var(--muted);color:var(--muted)}
+.b-Generalist{background:var(--gen);color:#fff}.b-Specialist{background:var(--spec);color:#0b2530}.b-Sector{background:var(--rel);color:#111}.b-Mixed{background:var(--mix);color:#0d1b2e}.b-Not{border:1px solid var(--muted);color:var(--muted)}
 .fs{position:relative;display:flex;height:12px;width:100%;min-width:90px;background:var(--tint)}
 .fs i{display:block;height:100%}
-.fs::after{content:"";position:absolute;left:60%;top:-3px;bottom:-3px;border-left:2px solid var(--ink)}
+.fs::after{content:"";position:absolute;left:var(--t,60%);top:-3px;bottom:-3px;border-left:2px solid var(--ink)}.fs::before{content:"";position:absolute;left:40%;top:-3px;bottom:-3px;border-left:2px dotted var(--ink)}
 .li{display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;background:#0A66C2;color:#fff;font:600 14px Barlow,sans-serif;text-decoration:none;white-space:nowrap}
 .tag{font-size:12px;color:var(--red);font-weight:600;margin-left:6px}
 </style>
@@ -161,7 +161,7 @@ dialog#head::backdrop{background:rgba(0,0,0,.45)}
 .strip{position:relative;display:flex;height:34px}
 .strip i{display:flex;align-items:center;padding-left:8px;height:100%;overflow:hidden;white-space:nowrap;font-style:normal;font-size:13px;font-weight:600}
 .strip i:nth-child(1){color:#0b2530}.strip i:nth-child(2){color:#111}.strip i:last-of-type{color:#fff}
-.strip b{position:absolute;top:-5px;bottom:-5px;border-left:3px solid var(--ink)}
+.strip b{position:absolute;top:-5px;bottom:-5px;border-left:3px solid var(--ink)}.strip b.l40{border-left:3px dotted var(--ink)}
 #head dl{display:grid;grid-template-columns:11em minmax(0,1fr);gap:8px 14px;margin:16px 0 0;font-size:15px}
 #head dt{color:var(--muted)}#head dd{margin:0}
 @media(max-width:520px){#head dl{grid-template-columns:minmax(0,1fr)}#head dd{margin-bottom:6px}}
@@ -189,7 +189,7 @@ dialog#head::backdrop{background:rgba(0,0,0,.45)}
   <h2 id="fn-h">Which departments keep specialists</h2>
   <p class="dek2" id="fn-dek"></p>
   <div class="fgrid"><div id="fn-depth"></div><div id="fn-breadth"></div></div>
-  <div class="keys"><span><i class="sw" style="background:var(--gen)"></i>Generalist</span><span><i class="sw" style="background:var(--rel)"></i>Related field</span><span><i class="sw" style="background:var(--spec)"></i>Specialist</span><span>Click a department to list its heads. Figures follow the level chosen above the map.</span></div>
+  <div class="keys"><span><i class="sw" style="background:var(--gen)"></i>Generalist</span><span><i class="sw" style="background:var(--mix)"></i>Mixed career</span><span><i class="sw" style="background:var(--rel)"></i>Sector expert</span><span><i class="sw" style="background:var(--spec)"></i>Specialist</span><span>Click a department to list its heads. Figures follow the level chosen above the map.</span></div>
 </section>
 
 <style>
@@ -214,7 +214,10 @@ dialog#head::backdrop{background:rgba(0,0,0,.45)}
    <p>The administrative head of each department: the permanent secretary or its equivalent (secretary-general, deputy minister, state secretary, director-general, secretário-executivo and so on), not the minister. 219 heads in 15 national governments and 113 in 15 states and provinces, all in post on 18 December 2026.</p></details>
   <details><summary>How each head was coded</summary>
    <p>We dated each head's posts over the 15 years before their appointment and measured the share spent in the department's own field, and in fields closely related to it.</p>
-   <ul><li><b>Specialist:</b> at least 60% of the 15 years in the department's own field.</li><li><b>Related field:</b> under 60% in the own field, but 60% or more counting related fields.</li><li><b>Generalist:</b> neither. Their experience runs across government rather than in this one field.</li><li><b>Lateral</b> heads came straight from outside government into the post; <b>career</b> and <b>rotating</b> heads rose through public service.</li></ul>
+   <p>Each head falls in exactly one of four groups, checked in this order:</p>
+   <ul><li><b>Specialist:</b> at least 60% of the 15 years in the department's own field.</li><li><b>Sector expert:</b> not a specialist, but 60% or more in the department's own and related fields combined.</li><li><b>Mixed career:</b> neither, but 40% to under 60% in own and related fields combined.</li><li><b>Generalist:</b> under 40% in own and related fields combined. Their experience runs across government or outside it rather than in this field.</li><li><b>Lateral</b> heads came straight from outside government into the post; <b>career</b> and <b>rotating</b> heads rose through public service.</li></ul>
+   <p>The 60% line marks a predominantly specialised career; the 40% to 59% band captures careers that mix the field with other work; under 40% is generalist. These are operational thresholds chosen so that every country and department is judged the same way. They are not established scientific boundaries, which is why the page lets you move the upper line to 50% or 67% (the 40% line stays fixed).</p>
+   <p>Shares of the 15 years are those recorded when each career was coded, from dated posts. Where some dates were missing, shares were estimated from the order and length of known posts, and the card's confidence note says so. The change to four groups reclassified heads using these recorded shares; no career history or share was altered.</p>
    <p>Shares are of coded heads. Country averages give each government equal weight, whatever its number of departments.</p>
    <p>For the country summaries, each head's first degree is placed in one of eight fields: law; economics; social sciences (politics, public administration and related subjects); science and engineering; humanities and education; business and accounting; medicine and health; military and police training. Each card shows the degree itself. 66 heads' first degrees were not found.</p></details>
   <details><summary>How much the rule matters</summary><p id="m-sens"></p></details>
@@ -229,7 +232,7 @@ dialog#head::backdrop{background:rgba(0,0,0,.45)}
 footer{border-top:1px solid var(--line);padding-block:18px 40px;font-size:14px}
 </style>
 <footer class="wrap muted">
-  <p>Data: heads in post on 18 December 2026, from official biographies, government releases and self-reported LinkedIn profiles. A head is a specialist if at least 60% of the 15 years before appointment was spent in the department's field; “related field” if own plus related field reaches 60%; otherwise a generalist. 21 heads with too little career information are not coded and are left out of the shares.</p>
+  <p>Data: heads in post on 18 December 2026, from official biographies, government releases and self-reported LinkedIn profiles. Each head is coded by the 15 years before appointment: specialist if at least 60% was in the department's own field; sector expert if own and related fields together reach 60%; mixed career if they come to 40% to under 60%; otherwise generalist. 21 heads with too little career information are not coded and are left out of the shares.</p>
   <p>Research: Muhammad Ejaz Sarwar, Fulbright Scholar, Georgia State University.</p>
 </footer>
 
@@ -251,11 +254,13 @@ function govs(){
   return [...by].map(([unit,hs])=>{
     const c=d3.rollup(hs,v=>v.length,h=>h[S.key]);
     const coded=hs.length-(c.get('Not coded')||0);
-    const g=c.get('Generalist')||0,s=c.get('Specialist')||0,r=c.get('Related field')||0;
-    return {unit,country:hs[0].country,iso3:hs[0].iso3,n:hs.length,coded,g,s,r,share:coded?g/coded:0,hs};
+    const g=c.get('Generalist')||0,s=c.get('Specialist')||0,r=c.get('Sector expert')||0,m=c.get('Mixed career')||0;
+    return {unit,country:hs[0].country,iso3:hs[0].iso3,n:hs.length,coded,g,s,r,m,share:coded?g/coded:0,hs};
   }).sort((a,b)=>b.share-a.share||a.unit.localeCompare(b.unit));
 }
 const pct=x=>Math.round(100*x)+'%';
+const stack=(x,n)=>`<i style="width:${100*x.g/n}%;background:var(--gen)"></i><i style="width:${100*x.m/n}%;background:var(--mix)"></i><i style="width:${100*x.r/n}%;background:var(--rel)"></i><i style="width:${100*x.s/n}%;background:var(--spec)"></i>`;
+const mix=x=>[x.m?`${x.m} mixed career${x.m>1?'s':''}`:'',x.r?`${x.r} sector expert${x.r>1?'s':''}`:''].filter(Boolean);
 function eqShare(level,grp){
   const by=d3.group(S.heads.filter(h=>h.tier===level),h=>h.unit);
   return d3.mean([...by.values()],hs=>{const c=hs.filter(h=>h[S.key]!=='Not coded');return c.filter(h=>h[S.key]===grp).length/c.length});
@@ -265,7 +270,7 @@ function kpis(){
   const nat=eqShare('National','Generalist'),sub=eqShare('Subnational','Generalist');
   document.getElementById('k-heads').textContent=S.heads.length;
   document.getElementById('k-nat').textContent=pct(nat);
-  document.getElementById('k-nat-l').textContent=`of national heads are generalists (average of 15 countries; ${pct(sub)} in states and provinces)`;
+  document.getElementById('k-nat-l').textContent=`of national heads are generalists and ${pct(eqShare('National','Mixed career'))} have mixed careers (average of 15 countries; ${pct(sub)} and ${pct(eqShare('Subnational','Mixed career'))} in states and provinces)`;
   document.getElementById('k-lat').textContent=S.heads.filter(h=>h.route==='Lateral').length;
   const t=S.heads.map(h=>h.tenure_m).filter(x=>x!=null);
   document.getElementById('k-ten').textContent=Math.round(d3.median(t))+' months';
@@ -282,7 +287,7 @@ function colour(){
 const svg=d3.select('#map'),tip=document.getElementById('tip');
 function showTip(e,g){
   const box=document.getElementById('mapbox').getBoundingClientRect();
-  tip.innerHTML=`<b>${esc(g.unit)}</b>${g.g} of ${g.coded} coded heads are generalists (${pct(g.share)})<br>${g.s} specialists${g.r?`, ${g.r} related field`:''}${g.n>g.coded?`<br><span class="muted">${g.n-g.coded} not coded</span>`:''}`;
+  tip.innerHTML=`<b>${esc(g.unit)}</b>${g.g} of ${g.coded} coded heads are generalists (${pct(g.share)})<br>${g.s} specialists${mix(g).length?', '+mix(g).join(', '):''}${g.n>g.coded?`<br><span class="muted">${g.n-g.coded} not coded</span>`:''}`;
   tip.style.display='block';
   let x=e.clientX-box.left+14,y=e.clientY-box.top+14;
   if(x+250>box.width)x=Math.max(0,x-270);
@@ -326,16 +331,17 @@ function drawRank(){
   const lead=G.filter(g=>g.g>g.s).length;
   document.getElementById('rank').innerHTML=`<h3>${nat?'National governments':'States and provinces'}</h3>
   <p class="muted">Generalists outnumber specialists in ${lead} of ${G.length}. Bars show each government's coded heads; the small figures are generalists out of coded heads.</p>
-  ${G.map(g=>`<button class="row${S.sel===g.unit?' sel':''}" data-u="${esc(g.unit)}" aria-label="${esc(g.unit)}: ${g.g} generalists, ${g.s} specialists, ${g.r} related field">
+  ${G.map(g=>`<button class="row${S.sel===g.unit?' sel':''}" data-u="${esc(g.unit)}" aria-label="${esc(g.unit)}: ${g.g} generalists, ${g.m} mixed careers, ${g.r} sector experts, ${g.s} specialists">
    <span class="nm">${esc(g.unit)}${nat?'':` <span class="muted">· ${esc(g.country)}</span>`}</span>
-   <span class="st"><i style="width:${100*g.g/g.coded}%;background:var(--gen)"></i><i style="width:${100*g.r/g.coded}%;background:var(--rel)"></i><i style="width:${100*g.s/g.coded}%;background:var(--spec)"></i></span>
+   <span class="st">${stack(g,g.coded)}</span>
    <span class="pc">${pct(g.share)} <small>${g.g}/${g.coded}</small></span></button>`).join('')}
-  <div class="keys"><span><i class="sw" style="background:var(--gen)"></i>Generalist</span><span><i class="sw" style="background:var(--rel)"></i>Related field</span><span><i class="sw" style="background:var(--spec)"></i>Specialist</span></div>`;
+  <div class="keys"><span><i class="sw" style="background:var(--gen)"></i>Generalist</span><span><i class="sw" style="background:var(--mix)"></i>Mixed career</span><span><i class="sw" style="background:var(--rel)"></i>Sector expert</span><span><i class="sw" style="background:var(--spec)"></i>Specialist</span></div>`;
   document.querySelectorAll('#rank .row').forEach(b=>b.onclick=()=>select(b.dataset.u));
 }
 
 const LAB={'Ministry-bound':'Ministry-bound service','Professional/technical service':'Professional or technical service','Rotating cadre':'Rotating cadre','Public service':'Public service','Lateral':'Entered laterally','Political':'Political route','Uniformed':'Uniformed service','Politics/PA/social science':'Social sciences','Engineering/science':'Science and engineering','Humanities/education':'Humanities and education','Business/accounting':'Business and accounting','Medicine/health':'Medicine and health','Military/police':'Military and police training'};
 const L=x=>LAB[x]||x;
+const GORD=['Generalist','Mixed career','Sector expert','Specialist','Not coded'];
 const KEYLAB={group:'60%',group50:'50%',group67:'67%'};
 const thr=()=>({group:.6,group50:.5,group67:.67}[S.key]);
 const badge=g=>`<span class="badge b-${g.split(' ')[0]}">${esc(g)}</span>`;
@@ -345,9 +351,9 @@ const mode=a=>{const c=d3.rollups(a.filter(Boolean),v=>v.length,x=>x).sort((x,y)
 const fieldBar=h=>{
   if(h.own==null)return '<span class="muted" style="font-size:13px">Not enough data</span>';
   const o=h.own,r=Math.max(0,(h.related??o)-o);
-  return `<span class="fs" title="Own field ${pct(o)}, related field ${pct(r)}, other fields ${pct(1-o-r)}"><i style="width:${100*o}%;background:var(--spec)"></i><i style="width:${100*r}%;background:var(--rel)"></i><i style="width:${100*(1-o-r)}%;background:var(--gen)"></i></span>`;
+  return `<span class="fs" style="--t:${100*thr()}%" title="Own field ${pct(o)}, related field ${pct(r)}, other fields ${pct(1-o-r)}"><i style="width:${100*o}%;background:var(--spec)"></i><i style="width:${100*r}%;background:var(--rel)"></i><i style="width:${100*(1-o-r)}%;background:var(--gen)"></i></span>`;
 };
-const SORTS={dept:(a,b)=>0,group:(a,b)=>['Generalist','Related field','Specialist','Not coded'].indexOf(a[S.key])-['Generalist','Related field','Specialist','Not coded'].indexOf(b[S.key]),field:(a,b)=>(b.own??-1)-(a.own??-1),tenure:(a,b)=>(a.tenure_m??999)-(b.tenure_m??999)};
+const SORTS={dept:(a,b)=>0,group:(a,b)=>GORD.indexOf(a[S.key])-GORD.indexOf(b[S.key]),field:(a,b)=>(b.own??-1)-(a.own??-1),tenure:(a,b)=>(a.tenure_m??999)-(b.tenure_m??999)};
 S.sort='dept';
 
 function drawGov(){
@@ -364,8 +370,8 @@ function drawGov(){
   el.innerHTML=`<div class="card">
    <p class="kicker">${nat?'National government':'State or province · '+esc(g.country)}</p>
    <h2>${esc(g.unit)}</h2>
-   <p class="lead"><b>${g.g} of ${g.coded}</b> coded heads are generalists, ${g.s} are specialists${g.r?` and ${g.r} came from a related field`:''}.${g.n>g.coded?` ${g.n-g.coded} could not be coded.`:''}</p>
-   <div class="big"><i style="width:${100*g.g/g.coded}%;background:var(--gen)"></i><i style="width:${100*g.r/g.coded}%;background:var(--rel)"></i><i style="width:${100*g.s/g.coded}%;background:var(--spec)"></i></div>
+   <p class="lead"><b>${g.g} of ${g.coded}</b> coded heads are generalists${(()=>{const p=[g.m?`${g.m} ${g.m===1?'has a mixed career':'have mixed careers'}`:'',g.r?`${g.r} ${g.r===1?'is a sector expert':'are sector experts'}`:'',g.s?`${g.s} ${g.s===1?'is a specialist':'are specialists'}`:''].filter(Boolean);return p.length?', '+(p.length>1?p.slice(0,-1).join(', ')+' and '+p[p.length-1]:p[0]):''})()}.${g.n>g.coded?` ${g.n-g.coded} could not be coded.`:''}</p>
+   <div class="big">${stack(g,g.coded)}</div>
    <div class="facts">
     <div><b>${deg?esc(L(deg[0])):'Not known'}</b>most common field of first degree${deg?` (${deg[1]} of ${g.n} heads)`:''}</div>
     <div><b>${ent?esc(L(ent[0])):'Not known'}</b>most common route into government${ent?` (${ent[1]} of ${g.n})`:''}</div>
@@ -382,7 +388,7 @@ function drawGov(){
      <td>${badge(h[S.key])}</td><td>${fieldBar(h)}</td><td>${dur(h.tenure_m)}</td>
      <td>${h.linkedin?`<a class="li" href="${esc(h.linkedin)}" target="_blank" rel="noopener" aria-label="LinkedIn profile of ${esc(h.name)}">LinkedIn profile ↗</a>`:'<span class="muted" style="font-size:13px">No profile confirmed</span>'}</td></tr>`}).join('')}
    </tbody></table></div>
-   <div class="keys"><span><i class="sw" style="background:var(--spec)"></i>Own field</span><span><i class="sw" style="background:var(--rel)"></i>Related field</span><span><i class="sw" style="background:var(--gen)"></i>Other fields</span><span>The black line marks the ${KEYLAB[S.key]} rule. Click a name for the full profile.</span></div>
+   <div class="keys"><span><i class="sw" style="background:var(--spec)"></i>Own field</span><span><i class="sw" style="background:var(--rel)"></i>Related field</span><span><i class="sw" style="background:var(--gen)"></i>Other fields</span><span>Solid line: ${KEYLAB[S.key]}; dotted line: 40%. Click a name for the full profile.</span></div>
   </div>`;
   const sb=document.getElementById('sortby');sb.value=S.sort;sb.onchange=()=>{S.sort=sb.value;drawGov()};
   el.querySelectorAll('tbody tr').forEach(tr=>tr.onclick=e=>{if(e.target.closest('a'))return;openHead(tr.dataset.id,rows.map(r=>r.id))});
@@ -397,9 +403,10 @@ function why(h){
   const o=pct(h.own),rel=h.related??h.own;
   const lead=h.own>=.995?'All of the 15 years before this appointment were':h.own<=.005?'None of the 15 years before this appointment was':`About ${o} of the 15 years before this appointment were`;
   const base=`${lead} spent in the department's own field${rel>h.own?`, and ${pct(rel)} counting related fields`:''}.`;
-  if(k==='Specialist')return `${base} That is at or above the ${KEYLAB[S.key]} rule, so this head is coded a specialist.`;
-  if(k==='Related field')return `${base} Own field alone is below ${KEYLAB[S.key]}, but own and related fields together reach it, so the code is "related field".`;
-  return `${base} That is below the ${KEYLAB[S.key]} rule, so this head is coded a generalist: most of their experience lies in other fields${h.route==='Lateral'?', in this case outside government':' of government'}.`;
+  if(k==='Specialist')return `${base} Own field alone reaches the ${KEYLAB[S.key]} line, so this head is a specialist.`;
+  if(k==='Sector expert')return `${base} Own field alone is below ${KEYLAB[S.key]}, but own and related fields together reach it, so this head is a sector expert.`;
+  if(k==='Mixed career')return `${base} Own and related fields together come to between 40% and ${KEYLAB[S.key]}, so this head has a mixed career.`;
+  return `${base} Own and related fields together are under 40%, so this head is a generalist: most of their experience lies in other fields${h.route==='Lateral'?', in this case outside government':' of government'}.`;
 }
 function openHead(id,list){
   const h=S.heads.find(x=>x.id===id);if(!h)return;
@@ -410,10 +417,10 @@ function openHead(id,list){
   dlg.innerHTML=`<form method="dialog" class="hd-top"><span class="muted">${esc(h.tier==='National'?h.country:h.unit+', '+h.country)}</span><button class="x" aria-label="Close">×</button></form>
    <h2>${esc(h.name)}</h2>
    <p class="post"><b>${esc(m)}</b>${d?` · ${esc(d)}`:''}</p>
-   <p>${badge(h[S.key])} <span class="muted">${esc(h.code==='RFE'?'Related-field experience':h.code)}</span>${h.status!=='Substantive'?` <span class="tag">${esc(h.status)}</span>`:''}</p>
+   <p>${badge(h[S.key])} <span class="muted">${h.route==='Lateral'?'Lateral entrant':h.route==='Public-service'?'Career public servant':''}</span>${h.status!=='Substantive'?` <span class="tag">${esc(h.status)}</span>`:''}</p>
    <h3>The 15 years before appointment</h3>
-   ${h.own==null?'<p class="muted">Not enough dated career information.</p>':`<div class="strip">${seg(o,'var(--spec)','Own field')}${seg(r,'var(--rel)','Related')}${seg(e,'var(--gen)',h.route==='Lateral'?'Other fields, outside government':'Other fields')}<b style="left:${100*thr()}%"></b></div>
-   <div class="keys"><span><i class="sw" style="background:var(--spec)"></i>Own field ${pct(o)}</span>${r?`<span><i class="sw" style="background:var(--rel)"></i>Related ${pct(r)}</span>`:''}${e>.005?`<span><i class="sw" style="background:var(--gen)"></i>Other fields ${pct(e)}</span>`:''}<span>Line: ${KEYLAB[S.key]} rule</span></div>`}
+   ${h.own==null?'<p class="muted">Not enough dated career information.</p>':`<div class="strip">${seg(o,'var(--spec)','Own field')}${seg(r,'var(--rel)','Related')}${seg(e,'var(--gen)',h.route==='Lateral'?'Other fields, outside government':'Other fields')}<b style="left:${100*thr()}%"></b><b class="l40" style="left:40%"></b></div>
+   <div class="keys"><span><i class="sw" style="background:var(--spec)"></i>Own field ${pct(o)}</span>${r?`<span><i class="sw" style="background:var(--rel)"></i>Related ${pct(r)}</span>`:''}${e>.005?`<span><i class="sw" style="background:var(--gen)"></i>Other fields ${pct(e)}</span>`:''}<span>Solid line: ${KEYLAB[S.key]}; dotted line: 40%</span></div>`}
    <p>${esc(why(h))}</p>
    <dl>
     <dt>Appointed</dt><dd>${h.appointed?esc(d3.timeFormat(h.appointed.length>4?'%B %Y':'%Y')(d3.timeParse(h.appointed.length>4?'%Y-%m':'%Y')(h.appointed)))+' · '+dur(h.tenure_m)+' in post':'Not known'}</dd>
@@ -437,12 +444,11 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight')dlg.querySelector('#nx:not([disabled])')?.click();if(e.key==='ArrowLeft')dlg.querySelector('#pv:not([disabled])')?.click()});
 
 
-const GORD=['Generalist','Related field','Specialist','Not coded'];
 function ruleText(){
   const ch=S.heads.filter(h=>h.group!=='Not coded'&&h[S.key]!==h.group);
   const net=g=>S.heads.filter(h=>h[S.key]===g).length-S.heads.filter(h=>h.group===g).length;
   const sg=n=>(n>0?'+':n<0?'−':'')+Math.abs(n);
-  const nets=[['specialists','Specialist'],['related field','Related field'],['generalists','Generalist']].map(([l,g])=>[l,net(g)]).filter(x=>x[1]).map(([l,n])=>`${l} ${sg(n)}`).join(', ');
+  const nets=[['specialists','Specialist'],['sector experts','Sector expert'],['mixed careers','Mixed career'],['generalists','Generalist']].map(([l,g])=>[l,net(g)]).filter(x=>x[1]).map(([l,n])=>`${l} ${sg(n)}`).join(', ');
   const nat=pct(eqShare('National','Generalist')),sub=pct(eqShare('Subnational','Generalist'));
   document.getElementById('rule-t').textContent=S.key==='group'
     ?`A head is a specialist if at least 60% of the 15 years before appointment was in the department's field. Try 50% or 67%: every chart and card below updates.`
@@ -457,11 +463,11 @@ function drawFn(){
   const nat=S.level==='National';
   const hs=S.heads.filter(h=>h.tier===S.level&&h.func!=='Head of public service');
   const F=d3.groups(hs,h=>h.func).map(([f,v])=>{const c=v.filter(h=>h[S.key]!=='Not coded');const n=c.length;
-    return {f,v,n,g:c.filter(h=>h[S.key]==='Generalist').length,s:c.filter(h=>h[S.key]==='Specialist').length,r:c.filter(h=>h[S.key]==='Related field').length}}).filter(x=>x.n>=5);
+    return {f,v,n,g:c.filter(h=>h[S.key]==='Generalist').length,s:c.filter(h=>h[S.key]==='Specialist').length,r:c.filter(h=>h[S.key]==='Sector expert').length,m:c.filter(h=>h[S.key]==='Mixed career').length}}).filter(x=>x.n>=5);
   F.forEach(x=>{x.gs=x.g/x.n;x.ss=x.s/x.n});
   const depth=F.filter(x=>x.s>=x.g).sort((a,b)=>b.ss-a.ss),breadth=F.filter(x=>x.g>x.s).sort((a,b)=>b.gs-a.gs);
   document.getElementById('fn-dek').textContent=`Across ${nat?'the 15 national governments':'the 15 states and provinces'}, generalists lead most kinds of department. ${depth.length?`Specialists match or outnumber them in ${depth.length===1?'one':depth.length}: ${depth.map(x=>x.f.toLowerCase()).join(', ')}.`:'No kind of department is led mostly by specialists.'}`;
-  const block=(id,title,list,key)=>{document.getElementById(id).innerHTML=`<h3>${title}</h3>${list.map(x=>`<button class="frow" aria-expanded="${S.openFn===x.f}" data-f="${esc(x.f)}"><span class="nm">${esc(x.f)}</span><span class="st"><i style="width:${100*x.g/x.n}%;background:var(--gen)"></i><i style="width:${100*x.r/x.n}%;background:var(--rel)"></i><i style="width:${100*x.s/x.n}%;background:var(--spec)"></i></span><span class="pc">${pct(x[key])} <small>${x.n}</small></span></button>${S.openFn===x.f?`<div class="flist">${[...x.v].sort((a,b)=>GORD.indexOf(a[S.key])-GORD.indexOf(b[S.key])).map(h=>`<button data-id="${esc(h.id)}"><i class="dot" style="background:${h[S.key]==='Generalist'?'var(--gen)':h[S.key]==='Specialist'?'var(--spec)':'var(--rel)'}"></i><b>${esc(h.name)}</b> <span class="muted">${esc(h.unit)}</span></button>`).join('')}</div>`:''}`).join('')||'<p class="muted">None at this threshold.</p>'}`};
+  const block=(id,title,list,key)=>{document.getElementById(id).innerHTML=`<h3>${title}</h3>${list.map(x=>`<button class="frow" aria-expanded="${S.openFn===x.f}" data-f="${esc(x.f)}"><span class="nm">${esc(x.f)}</span><span class="st">${stack(x,x.n)}</span><span class="pc">${pct(x[key])} <small>${x.n}</small></span></button>${S.openFn===x.f?`<div class="flist">${[...x.v].sort((a,b)=>GORD.indexOf(a[S.key])-GORD.indexOf(b[S.key])).map(h=>`<button data-id="${esc(h.id)}"><i class="dot" style="background:var(${({Generalist:'--gen',Specialist:'--spec','Mixed career':'--mix','Sector expert':'--rel'})[h[S.key]]||'--line'})"></i><b>${esc(h.name)}</b> <span class="muted">${esc(h.unit)}</span></button>`).join('')}</div>`:''}`).join('')||'<p class="muted">None at this threshold.</p>'}`};
   block('fn-depth','Where specialists hold their own <span class="muted" style="font:400 14px Barlow">(% specialist, coded heads)</span>',depth,'ss');
   block('fn-breadth','Where generalists lead <span class="muted" style="font:400 14px Barlow">(% generalist, coded heads)</span>',breadth,'gs');
   document.querySelectorAll('#fn-sec .frow').forEach(b=>b.onclick=()=>{S.openFn=S.openFn===b.dataset.f?null:b.dataset.f;drawFn()});
@@ -480,10 +486,10 @@ function drawLat(){
 }
 
 function drawSens(){
-  const row=k=>{const prev=S.key;S.key=k;const n=eqShare('National','Generalist'),ns=eqShare('National','Specialist'),u=eqShare('Subnational','Generalist'),us=eqShare('Subnational','Specialist');S.key=prev;return `${KEYLAB[k]}: national ${pct(n)} generalist, ${pct(ns)} specialist; states and provinces ${pct(u)} and ${pct(us)}`};
+  const row=k=>{const prev=S.key;S.key=k;const f=l=>GORD.slice(0,4).map(g=>pct(eqShare(l,g))).join(' / ');const t=`${KEYLAB[k]}: national ${f('National')}; states and provinces ${f('Subnational')}`;S.key=prev;return t};
   const f50=S.heads.filter(h=>h.group!=='Not coded'&&h.group50!==h.group).length,f67=S.heads.filter(h=>h.group!=='Not coded'&&h.group67!==h.group).length;
   const lead=k=>{const p=[S.key,S.level];S.key=k;S.level='National';const n=govs().filter(x=>x.g>x.s).length;[S.key,S.level]=p;return n};
-  document.getElementById('m-sens').innerHTML=`${esc(row('group50'))}.<br>${esc(row('group'))}.<br>${esc(row('group67'))}.<br>${f50} heads change code at 50% and ${f67} at 67%. Generalists outnumber specialists in ${lead('group50')}, ${lead('group')} and ${lead('group67')} of the 15 national governments at 50%, 60% and 67%.`;
+  document.getElementById('m-sens').innerHTML=`Shares shown as generalist / mixed career / sector expert / specialist.<br>${esc(row('group50'))}.<br>${esc(row('group'))}.<br>${esc(row('group67'))}.<br>${f50} heads change code at 50% and ${f67} at 67%. Generalists outnumber specialists in ${lead('group50')}, ${lead('group')} and ${lead('group67')} of the 15 national governments at 50%, 60% and 67%.`;
   const st=d3.rollup(S.heads,v=>v.length,h=>h.status);
   document.getElementById('m-gaps').innerHTML=[
    `21 heads (6%) could not be coded for lack of dated career information; they appear in the tables but not in the shares.`,
